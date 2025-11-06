@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澳游纪 - 深度体验澳门中西文化之旅</title>
+    <style>
+        /* 样式保持不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #ff6600;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav li {
+            margin-left: 35px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #0066cc;
+        }
+        .book-btn {
+            background-color: #ff6600;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .book-btn:hover {
+            background-color: #e55a00;
+            color: #fff;
+        }
+        .carousel {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            background-color: #0066cc; /* 轮播图区域背景色 */
+        }
+        .carousel-item {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.8s;
+        }
+        .carousel-item.active {
+            opacity: 1;
+        }
+        .carousel-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            padding: 0 20px;
+        }
+        .carousel-text h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .carousel-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        .packages {
+            width: 1200px;
+            margin: 60px auto;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background-color: #ff6600;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .package-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .package-card {
+            width: 580px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            transition: transform 0.3s;
+        }
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+        .package-img {
+            width: 100%;
+            height: 200px; /* 缩减原图片区域高度 */
+            background-color: #f0f0f0; /* 图片区域替换为灰色背景 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
+        .package-content {
+            padding: 30px;
+            text-align: left;
+        }
+        .package-title {
+            font-size: 24px;
+            color: #0066cc;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .package-price {
+            color: #ff6600;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        .package-desc {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .package-itinerary {
+            margin-bottom: 25px;
+        }
+        .itinerary-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .itinerary-list {
+            list-style: none;
+        }
+        .itinerary-list li {
+            margin-bottom: 8px;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+        }
+        .itinerary-list li::before {
+            content: '✓';
+            color: #0066cc;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .package-btn {
+            display: inline-block;
+            background-color: #0066cc;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .package-btn:hover {
+            background-color: #004a99;
+        }
+        .contact {
+            background-color: #0066cc;
+            padding: 60px 0;
+            color: #fff;
+        }
+        .contact-container {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-text {
+            width: 50%;
+        }
+        .contact-text h3 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        .contact-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .contact-form {
+            width: 45%;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: none;
+        }
+        .submit-btn {
+            background-color: #ff6600;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #e55a00;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 50px 0;
+        }
+        .footer-container {
+            width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ff6600;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        .footer-links li {
+            margin: 0 15px;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .copyright {
+            color: #ccc;
+            font-size: 14px;
+        }
+        @media (max-width: 1200px) {
+            .header-container, .packages, .contact-container, .footer-container {
+                width: 90%;
+            }
+            .package-card {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .carousel-text h2 {
+                font-size: 36px;
+            }
+            .carousel-text p {
+                font-size: 18px;
+            }
+            .contact-container {
+                flex-direction: column;
+            }
+            .contact-text, .contact-form {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页眉 -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">澳游<span>纪</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#packages">旅游套餐</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#contact">联系咨询</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="book-btn">立即预订</a>
+        </div>
+    </header>
+
+    <!-- 轮播图（已移除图片，保留文本区域） -->
+    <section class="carousel" id="home">
+        <div class="carousel-item active">
+            <div class="carousel-text">
+                <h2>探索澳门 中西文化交融之旅</h2>
+                <p>深度体验历史遗产、特色美食与休闲娱乐的完美结合</p>
+                <a href="#packages" class="book-btn">查看套餐</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-text">
+                <h2>尊享休闲 打卡澳门地标</h2>
+                <p>免费穿梭巴士接驳，灵活调整行程，拒绝走马观花</p>
+                <a href="#packages" class="book-btn">立即预订</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="carousel-text">
+                <h2>味蕾盛宴 品味葡式风情</h2>
+                <p>佛笑楼葡国菜、安德鲁蛋挞、街头特色小吃一站式体验</p>
+                <a href="#packages" class="book-btn">了解详情</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅游套餐（已移除图片，替换为灰色背景区域） -->
+    <section class="packages" id="packages">
+        <h3 class="section-title">精选澳门旅游套餐</h3>
+        <div class="package-container">
+            <!-- 套餐1：深度文化美食一日游 -->
+            <div class="package-card">
+                <div class="package-img">
+                    澳门深度文化美食游
+                </div>
+                <div class="package-content">
+                    <div class="package-title">
+                        <span>深度文化美食一日游</span>
+                        <span class="package-price">¥461/人</span>
+                    </div>
+                    <p class="package-desc">以文化体验和美食探索为核心，避开商业化打卡，沉浸式感受澳门中西合璧的独特魅力，全程免费穿梭巴士接驳，灵活调整行程。</p>
+                    <div class="package-itinerary">
+                        <h4 class="itinerary-title">行程安排</h4>
+                        <ul class="itinerary-list">
+                            <li>08:00 拱北口岸过关，乘坐新葡京免费穿梭巴士前往市区</li>
+                            <li>09:00 游览议事亭前地广场和玫瑰圣母堂</li>
+                            <li>10:00 参观大三巴牌坊，登上大炮台俯瞰澳门全景</li>
+                            <li>12:00 午餐：佛笑楼葡国菜或黄枝记竹升面</li>
+                            <li>13:30 前往官也街，品尝安德鲁蛋挞、莫义记榴莲雪糕</li>
+                            <li>15:00 参观威尼斯人度假村，体验大运河购物中心</li>
+                            <li>16:30 游览巴黎人、伦敦人度假区，登上巴黎铁塔观景台</li>
+                            <li>18:00 体验永利皇宫免费缆车和音乐喷泉表演</li>
+                            <li>19:30 晚餐：澳门特色美食自选</li>
+                            <li>20:30 乘坐免费免费穿梭巴士返回拱北口岸</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="package-btn">立即预订</a>
+                </div>
+            </div>
+
+            <!-- 套餐2：全景观光升级套餐 -->
+            <div class="package-card">
+                <div class="package-img">
+                    澳门全景观光升级套餐
+                </div>
+                <div class="package-content">
+                    <div class="package-title">
+                        <span>全景观光升级套餐</span>
+                        <span class="package-price">¥1280/人</span>
+                    </div>
+                    <p class="package-desc">涵盖澳门核心景点，升级鱼翅套餐，20人小团尊享服务，专业导游讲解，全程接送无忧，适合追求高品质体验的游客。</p>
+                    <div class="package-itinerary">
+                        <h4 class="itinerary-title">行程安排</h4>
+                        <ul class="itinerary-list">
+                            <li>10:30 集合出发，前往大三巴牌坊参观游览</li>
+                            <li>11:00 打卡澳门渔人码头，感受欧式建筑风情</li>
+                            <li>11:30 参观澳门回归贺礼陈列馆</li>
+                            <li>12:00 午餐：升级鱼翅套餐（58元/人标准）</li>
+                            <li>13:00 游览妈阁庙，了解澳门历史起源</li>
+                            <li>14:00 参观银河酒店钻石大厅，欣赏钻石表演</li>
+                            <li>15:00 前往澳门巴黎人，登上巴黎铁塔观景</li>
+                            <li>15:30 游览澳门伦敦人度假区</li>
+                            <li>16:00 参观澳门威尼斯人度假村</li>
+                            <li>17:00 返程送回指定口岸（珠海/深圳/香港）</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="package-btn">立即预订</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系表单 -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-text">
+                <h3>咨询预订 开启完美旅程</h3>
+                <p>填写以下表单，我们的客服将在24小时内与你联系，为你提供专属旅行建议和预订服务。所有套餐支持灵活调整，满足你的个性化需求。</p>
+                <a href="#" class="book-btn">查看更多套餐</a>
+            </div>
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">手机号码</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">意向套餐</label>
+                        <input type="text" id="package" name="package" placeholder="例如：深度文化美食一日游">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言（可选）</label>
+                        <textarea id="message" name="message" placeholder="请输入你的特殊需求或疑问"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">提交预订</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">澳游纪</div>
+            <ul class="footer-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#packages">旅游套餐</a></li>
+                <li><a href="#">出行须知</a></li>
+                <li><a href="#">签注指南</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <p class="copyright">© 2025 澳游纪 版权所有 | 专注澳门深度旅游体验</p>
+        </div>
+    </footer>
+
+    <script>
+        // 轮播图自动切换（保留功能）
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        let currentIndex = 0;
+
+        function showNextSlide() {
+            carouselItems[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % carouselItems.length;
+            carouselItems[currentIndex].classList.add('active');
+        }
+
+        setInterval(showNextSlide, 5000);
+    </script>
+</body>
+</html>
